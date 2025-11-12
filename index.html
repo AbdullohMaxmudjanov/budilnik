@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budilnik</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #111827;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .box {
+        background: #1f2937;
+        padding: 25px;
+        border-radius: 12px;
+        width: 320px;
+        text-align: center;
+        box-shadow: 0 0 12px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+        margin-top: 0;
+    }
+
+    #clock {
+        font-size: 48px;
+        margin: 10px 0;
+    }
+
+    input[type="time"] {
+        padding: 10px;
+        width: 100%;
+        border-radius: 6px;
+        border: none;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+
+    button {
+        margin-top: 12px;
+        width: 100%;
+        padding: 10px;
+        background: #10b981;
+        border: none;
+        border-radius: 6px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #059669;
+    }
+
+    #stopBtn {
+        background: #ef4444;
+        margin-top: 8px;
+        display: none;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="box">
+    <h2>⏰ Budilnik</h2>
+
+    <div id="clock">00:00:00</div>
+
+    <input type="time" id="alarmTime">
+    
+    <button onclick="setAlarm()">Budilnikni o`rnatish</button>
+
+    <button id="stopBtn" onclick="stopAlarm()">To`xtatish</button>
+
+    <p id="status"></p>
+</div>
+
+<script>
+    let alarmTime = null;
+
+    let ringing = false;
+    let audio = new Audio();
+
+    audio.src = "BIR_DO_STIM_BOR_ESLATADI_BOLALIKNI_Osman_Navruzov.hd.mp3";
+
+    function updateClock() {
+        const now = new Date();    
+        const h = String(now.getHours()).padStart(2, "0");
+        const m = String(now.getMinutes()).padStart(2, "0");
+        const s = String(now.getSeconds()).padStart(2, "0");
+
+        document.getElementById("clock").textContent = `${h}:${m}:${s}`;
+
+        if (alarmTime === `${h}:${m}` && s === "00" && !ringing) {
+            startAlarm();
+        }
+    }
+
+    setInterval(updateClock, 1000);
+
+    function setAlarm() {
+        let t = document.getElementById("alarmTime").value;
+
+        if (!t) {
+            alert("Vaqtni tanlang!");
+            return;
+        }
+
+        alarmTime = t;
+        document.getElementById("status").innerHTML = "Budilnik o`rnatildi: <b>" + alarmTime + "</b>";
+    }
+
+    function startAlarm() {
+        ringing = true;
+        document.getElementById("stopBtn").style.display = "block";
+        document.getElementById("status").textContent = "🔔 Budilnik chalmoqda!";
+
+        audio.loop = true;
+        audio.play();
+    }
+
+    function stopAlarm() {
+        ringing = false;
+
+        document.getElementById("status").textContent = "Budilnik to`xtatildi.";
+
+        audio.pause();
+        audio.currentTime = 0;
+    }
+</script>
+</body>
+</html>
